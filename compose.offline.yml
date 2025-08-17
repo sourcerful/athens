@@ -1,0 +1,10 @@
+services:
+    athens:
+        image: gomods/athens:latest
+        ports: ["3000:3000"]
+        environment:
+            ATHENS_STORAGE_TYPE: disk
+            ATHENS_DISK_STORAGE_ROOT: /var/lib/athens
+        volumes:
+            - ./athens-storage:/var/lib/athens
+        restart: unless-stopped
